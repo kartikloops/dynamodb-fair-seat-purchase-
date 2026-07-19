@@ -1,0 +1,43 @@
+[
+  {
+    "PK": "USER#5001",
+    "SK": "HOLD#A-102",
+    "entityType": "HOLD",
+    "userId": "5001",
+    "seatId": "A-102",
+    "sectionId": "A",
+    "createdAt": "2026-07-19T18:00:00Z",
+    "expiresAt": 1784659200,
+    "GSI2PK": "USER#5001",
+    "GSI2SK": "HOLD#2026-07-19T18:00:00Z"
+  },
+  {
+    "PK": "USER#5002",
+    "SK": "ORDER#7f3e1c9a-4b2d-4a11-9c3e-1a2b3c4d5e6f",
+    "entityType": "ORDER",
+    "userId": "5002",
+    "orderId": "7f3e1c9a-4b2d-4a11-9c3e-1a2b3c4d5e6f",
+    "seatId": "A-103",
+    "sectionId": "A",
+    "amount": 450,
+    "status": "CONFIRMED",
+    "createdAt": "2026-07-19T17:42:11Z",
+    "GSI2PK": "USER#5002",
+    "GSI2SK": "ORDER#2026-07-19T17:42:11Z"
+  },
+  {
+    "PK": "USER#5003",
+    "SK": "ORDER#a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7",
+    "entityType": "ORDER",
+    "userId": "5003",
+    "orderId": "a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7",
+    "seatId": "U101-045",
+    "sectionId": "UPPER-101",
+    "amount": 120,
+    "status": "CANCELLED",
+    "createdAt": "2026-07-19T16:05:33Z",
+    "cancelReason": "PAYMENT_DECLINED",
+    "GSI2PK": "USER#5003",
+    "GSI2SK": "ORDER#2026-07-19T16:05:33Z"
+  }
+]

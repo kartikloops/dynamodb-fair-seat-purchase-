@@ -1,0 +1,93 @@
+[
+  {
+    "PK": "EVENT#WORLDCUPFINAL2026",
+    "SK": "EVENT#WORLDCUPFINAL2026",
+    "entityType": "EVENT",
+    "eventId": "WORLDCUPFINAL2026",
+    "name": "World Cup Final 2026",
+    "venue": "MetLife Stadium",
+    "eventDate": "2026-08-21T18:00:00Z",
+    "totalCapacity": 100000
+  },
+  {
+    "PK": "EVENT#WORLDCUPFINAL2026",
+    "SK": "SECTION#A",
+    "entityType": "SECTION",
+    "sectionId": "A",
+    "name": "Section A - Lower Bowl East",
+    "totalSeats": 2000,
+    "basePrice": 450
+  },
+  {
+    "PK": "EVENT#WORLDCUPFINAL2026",
+    "SK": "SECTION#B",
+    "entityType": "SECTION",
+    "sectionId": "B",
+    "name": "Section B - Lower Bowl West",
+    "totalSeats": 2000,
+    "basePrice": 450
+  },
+  {
+    "PK": "EVENT#WORLDCUPFINAL2026",
+    "SK": "SECTION#UPPER-101",
+    "entityType": "SECTION",
+    "sectionId": "UPPER-101",
+    "name": "Section 101 - Upper Deck",
+    "totalSeats": 3500,
+    "basePrice": 120
+  },
+  {
+    "PK": "SECTION#A",
+    "SK": "SEAT#A-101",
+    "entityType": "SEAT",
+    "sectionId": "A",
+    "seatId": "A-101",
+    "row": "10",
+    "number": 1,
+    "price": 450,
+    "status": "AVAILABLE",
+    "GSI1PK": "SECTION#A#STATUS#AVAILABLE",
+    "GSI1SK": "SEAT#A-101"
+  },
+  {
+    "PK": "SECTION#A",
+    "SK": "SEAT#A-102",
+    "entityType": "SEAT",
+    "sectionId": "A",
+    "seatId": "A-102",
+    "row": "10",
+    "number": 2,
+    "price": 450,
+    "status": "HELD",
+    "heldBy": "USER#5001",
+    "holdExpiresAt": 1784659200,
+    "GSI1PK": "SECTION#A#STATUS#HELD",
+    "GSI1SK": "SEAT#A-102"
+  },
+  {
+    "PK": "SECTION#A",
+    "SK": "SEAT#A-103",
+    "entityType": "SEAT",
+    "sectionId": "A",
+    "seatId": "A-103",
+    "row": "10",
+    "number": 3,
+    "price": 450,
+    "status": "SOLD",
+    "GSI1PK": "SECTION#A#STATUS#SOLD",
+    "GSI1SK": "SEAT#A-103"
+  },
+  {
+    "PK": "SECTION#UPPER-101",
+    "SK": "SEAT#U101-045",
+    "entityType": "SEAT",
+    "sectionId": "UPPER-101",
+    "seatId": "U101-045",
+    "row": "22",
+    "number": 45,
+    "price": 120,
+    "status": "AVAILABLE",
+    "GSI1PK": "SECTION#UPPER-101#STATUS#AVAILABLE",
+    "GSI1SK": "SEAT#U101-045"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "PK": "USER#5001",
+    "SK": "PROFILE",
+    "entityType": "USER",
+    "userId": "5001",
+    "name": "Jordan Alvarez",
+    "email": "jordan.alvarez@example.com",
+    "createdAt": "2026-06-01T14:22:00Z"
+  },
+  {
+    "PK": "USER#5002",
+    "SK": "PROFILE",
+    "entityType": "USER",
+    "userId": "5002",
+    "name": "Priya Natarajan",
+    "email": "priya.natarajan@example.com",
+    "createdAt": "2026-06-02T09:10:00Z"
+  },
+  {
+    "PK": "USER#5003",
+    "SK": "PROFILE",
+    "entityType": "USER",
+    "userId": "5003",
+    "name": "Wei Chen",
+    "email": "wei.chen@example.com",
+    "createdAt": "2026-06-03T11:47:00Z"
+  }
+]

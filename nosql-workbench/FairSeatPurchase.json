@@ -1,0 +1,218 @@
+{
+  "ModelName": "FairSeatPurchase",
+  "ModelMetadata": {
+    "Author": "Kartik Mittal",
+    "DateCreated": "Jul 19, 2026, 00:00 AM",
+    "DateLastModified": "Jul 19, 2026, 00:00 AM",
+    "Description": "DynamoDB Football Data Modeling Challenge - Challenge 2: The Fair Seat Purchase. Single-table design for browse/hold/purchase seat inventory with optimistic-concurrency locking and TTL-based hold expiry.",
+    "AWSService": "Amazon DynamoDB",
+    "Version": "3.0"
+  },
+  "DataModel": [
+    {
+      "TableName": "FairSeatPurchase",
+      "KeyAttributes": {
+        "PartitionKey": {
+          "AttributeName": "PK",
+          "AttributeType": "S"
+        },
+        "SortKey": {
+          "AttributeName": "SK",
+          "AttributeType": "S"
+        }
+      },
+      "NonKeyAttributes": [
+        { "AttributeName": "entityType", "AttributeType": "S" },
+        { "AttributeName": "eventId", "AttributeType": "S" },
+        { "AttributeName": "name", "AttributeType": "S" },
+        { "AttributeName": "venue", "AttributeType": "S" },
+        { "AttributeName": "eventDate", "AttributeType": "S" },
+        { "AttributeName": "totalCapacity", "AttributeType": "N" },
+        { "AttributeName": "sectionId", "AttributeType": "S" },
+        { "AttributeName": "totalSeats", "AttributeType": "N" },
+        { "AttributeName": "basePrice", "AttributeType": "N" },
+        { "AttributeName": "seatId", "AttributeType": "S" },
+        { "AttributeName": "row", "AttributeType": "S" },
+        { "AttributeName": "number", "AttributeType": "N" },
+        { "AttributeName": "price", "AttributeType": "N" },
+        { "AttributeName": "status", "AttributeType": "S" },
+        { "AttributeName": "heldBy", "AttributeType": "S" },
+        { "AttributeName": "holdExpiresAt", "AttributeType": "N" },
+        { "AttributeName": "expiresAt", "AttributeType": "N" },
+        { "AttributeName": "userId", "AttributeType": "S" },
+        { "AttributeName": "orderId", "AttributeType": "S" },
+        { "AttributeName": "amount", "AttributeType": "N" },
+        { "AttributeName": "createdAt", "AttributeType": "S" },
+        { "AttributeName": "email", "AttributeType": "S" },
+        { "AttributeName": "GSI1PK", "AttributeType": "S" },
+        { "AttributeName": "GSI1SK", "AttributeType": "S" },
+        { "AttributeName": "GSI2PK", "AttributeType": "S" },
+        { "AttributeName": "GSI2SK", "AttributeType": "S" }
+      ],
+      "TableFacets": [
+        {
+          "FacetName": "Event",
+          "KeyAttributeAlias": { "PartitionKeyAlias": "PK", "SortKeyAlias": "SK" },
+          "TableData": [],
+          "NonKeyAttributes": ["entityType", "eventId", "name", "venue", "eventDate", "totalCapacity"],
+          "DataAccess": { "MySql": {} }
+        },
+        {
+          "FacetName": "Section",
+          "KeyAttributeAlias": { "PartitionKeyAlias": "PK", "SortKeyAlias": "SK" },
+          "TableData": [],
+          "NonKeyAttributes": ["entityType", "sectionId", "name", "totalSeats", "basePrice"],
+          "DataAccess": { "MySql": {} }
+        },
+        {
+          "FacetName": "Seat",
+          "KeyAttributeAlias": { "PartitionKeyAlias": "PK", "SortKeyAlias": "SK" },
+          "TableData": [],
+          "NonKeyAttributes": ["entityType", "sectionId", "seatId", "row", "number", "price", "status", "heldBy", "holdExpiresAt", "GSI1PK", "GSI1SK"],
+          "DataAccess": { "MySql": {} }
+        },
+        {
+          "FacetName": "Hold",
+          "KeyAttributeAlias": { "PartitionKeyAlias": "PK", "SortKeyAlias": "SK" },
+          "TableData": [],
+          "NonKeyAttributes": ["entityType", "userId", "seatId", "sectionId", "createdAt", "expiresAt", "GSI2PK", "GSI2SK"],
+          "DataAccess": { "MySql": {} }
+        },
+        {
+          "FacetName": "Order",
+          "KeyAttributeAlias": { "PartitionKeyAlias": "PK", "SortKeyAlias": "SK" },
+          "TableData": [],
+          "NonKeyAttributes": ["entityType", "userId", "orderId", "seatId", "sectionId", "amount", "status", "createdAt", "GSI2PK", "GSI2SK"],
+          "DataAccess": { "MySql": {} }
+        },
+        {
+          "FacetName": "User",
+          "KeyAttributeAlias": { "PartitionKeyAlias": "PK", "SortKeyAlias": "SK" },
+          "TableData": [],
+          "NonKeyAttributes": ["entityType", "userId", "name", "email", "createdAt"],
+          "DataAccess": { "MySql": {} }
+        }
+      ],
+      "GlobalSecondaryIndexes": [
+        {
+          "IndexName": "SectionStatusIndex",
+          "KeyAttributes": {
+            "PartitionKey": { "AttributeName": "GSI1PK", "AttributeType": "S" },
+            "SortKey": { "AttributeName": "GSI1SK", "AttributeType": "S" }
+          },
+          "Projection": { "ProjectionType": "ALL" }
+        },
+        {
+          "IndexName": "UserActivityIndex",
+          "KeyAttributes": {
+            "PartitionKey": { "AttributeName": "GSI2PK", "AttributeType": "S" },
+            "SortKey": { "AttributeName": "GSI2SK", "AttributeType": "S" }
+          },
+          "Projection": { "ProjectionType": "ALL" }
+        }
+      ],
+      "TableData": [
+        {
+          "PK": { "S": "EVENT#WORLDCUPFINAL2026" },
+          "SK": { "S": "EVENT#WORLDCUPFINAL2026" },
+          "entityType": { "S": "EVENT" },
+          "eventId": { "S": "WORLDCUPFINAL2026" },
+          "name": { "S": "World Cup Final 2026" },
+          "venue": { "S": "MetLife Stadium" },
+          "eventDate": { "S": "2026-08-21T18:00:00Z" },
+          "totalCapacity": { "N": "100000" }
+        },
+        {
+          "PK": { "S": "EVENT#WORLDCUPFINAL2026" },
+          "SK": { "S": "SECTION#A" },
+          "entityType": { "S": "SECTION" },
+          "sectionId": { "S": "A" },
+          "name": { "S": "Section A - Lower Bowl East" },
+          "totalSeats": { "N": "2000" },
+          "basePrice": { "N": "450" }
+        },
+        {
+          "PK": { "S": "SECTION#A" },
+          "SK": { "S": "SEAT#A-101" },
+          "entityType": { "S": "SEAT" },
+          "sectionId": { "S": "A" },
+          "seatId": { "S": "A-101" },
+          "row": { "S": "10" },
+          "number": { "N": "1" },
+          "price": { "N": "450" },
+          "status": { "S": "AVAILABLE" },
+          "GSI1PK": { "S": "SECTION#A#STATUS#AVAILABLE" },
+          "GSI1SK": { "S": "SEAT#A-101" }
+        },
+        {
+          "PK": { "S": "SECTION#A" },
+          "SK": { "S": "SEAT#A-102" },
+          "entityType": { "S": "SEAT" },
+          "sectionId": { "S": "A" },
+          "seatId": { "S": "A-102" },
+          "row": { "S": "10" },
+          "number": { "N": "2" },
+          "price": { "N": "450" },
+          "status": { "S": "HELD" },
+          "heldBy": { "S": "USER#5001" },
+          "holdExpiresAt": { "N": "1784659200" },
+          "GSI1PK": { "S": "SECTION#A#STATUS#HELD" },
+          "GSI1SK": { "S": "SEAT#A-102" }
+        },
+        {
+          "PK": { "S": "SECTION#A" },
+          "SK": { "S": "SEAT#A-103" },
+          "entityType": { "S": "SEAT" },
+          "sectionId": { "S": "A" },
+          "seatId": { "S": "A-103" },
+          "row": { "S": "10" },
+          "number": { "N": "3" },
+          "price": { "N": "450" },
+          "status": { "S": "SOLD" },
+          "GSI1PK": { "S": "SECTION#A#STATUS#SOLD" },
+          "GSI1SK": { "S": "SEAT#A-103" }
+        },
+        {
+          "PK": { "S": "USER#5001" },
+          "SK": { "S": "PROFILE" },
+          "entityType": { "S": "USER" },
+          "userId": { "S": "5001" },
+          "name": { "S": "Jordan Alvarez" },
+          "email": { "S": "jordan.alvarez@example.com" },
+          "createdAt": { "S": "2026-06-01T14:22:00Z" }
+        },
+        {
+          "PK": { "S": "USER#5001" },
+          "SK": { "S": "HOLD#A-102" },
+          "entityType": { "S": "HOLD" },
+          "userId": { "S": "5001" },
+          "seatId": { "S": "A-102" },
+          "sectionId": { "S": "A" },
+          "createdAt": { "S": "2026-07-19T18:00:00Z" },
+          "expiresAt": { "N": "1784659200" },
+          "GSI2PK": { "S": "USER#5001" },
+          "GSI2SK": { "S": "HOLD#2026-07-19T18:00:00Z" }
+        },
+        {
+          "PK": { "S": "USER#5002" },
+          "SK": { "S": "ORDER#7f3e1c9a-4b2d-4a11-9c3e-1a2b3c4d5e6f" },
+          "entityType": { "S": "ORDER" },
+          "userId": { "S": "5002" },
+          "orderId": { "S": "7f3e1c9a-4b2d-4a11-9c3e-1a2b3c4d5e6f" },
+          "seatId": { "S": "A-103" },
+          "sectionId": { "S": "A" },
+          "amount": { "N": "450" },
+          "status": { "S": "CONFIRMED" },
+          "createdAt": { "S": "2026-07-19T17:42:11Z" },
+          "GSI2PK": { "S": "USER#5002" },
+          "GSI2SK": { "S": "ORDER#2026-07-19T17:42:11Z" }
+        }
+      ],
+      "DataAccess": {
+        "MySql": {}
+      },
+      "BillingMode": "PAY_PER_REQUEST",
+      "TimeToLiveAttribute": "expiresAt"
+    }
+  ]
+}
